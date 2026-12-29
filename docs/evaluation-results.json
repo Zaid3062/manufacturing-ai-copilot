@@ -1,0 +1,363 @@
+{
+  "total": 30,
+  "hit_rate": 1.0,
+  "mrr": 1.0,
+  "top_k": 4,
+  "chunk_words": 160,
+  "chunk_overlap": 25,
+  "embedding": "local",
+  "cases": [
+    {
+      "machine_id": "M-101",
+      "question": "What causes pressure loss?",
+      "expected": "M-101 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Maintenance Manual"
+      ],
+      "latency_ms": 50.0
+    },
+    {
+      "machine_id": "M-101",
+      "question": "What causes seal leak?",
+      "expected": "M-101 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Maintenance Manual"
+      ],
+      "latency_ms": 7.77
+    },
+    {
+      "machine_id": "M-101",
+      "question": "What causes hydraulic filter?",
+      "expected": "M-101 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Maintenance Manual",
+        "M-101 Escalation SOP"
+      ],
+      "latency_ms": 9.51
+    },
+    {
+      "machine_id": "M-101",
+      "question": "What causes hydraulic circuit?",
+      "expected": "M-101 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Maintenance Manual",
+        "M-101 Escalation SOP"
+      ],
+      "latency_ms": 16.51
+    },
+    {
+      "machine_id": "M-101",
+      "question": "What is the simulated alert temperature threshold?",
+      "expected": "M-101 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Maintenance Manual",
+        "M-101 Escalation SOP"
+      ],
+      "latency_ms": 16.21
+    },
+    {
+      "machine_id": "M-101",
+      "question": "Who should I notify to escalate a maintenance ticket?",
+      "expected": "M-101 Escalation SOP",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-101 Escalation SOP",
+        "Site Safety Policy",
+        "M-101 Maintenance Manual"
+      ],
+      "latency_ms": 11.41
+    },
+    {
+      "machine_id": "M-102",
+      "question": "What causes overheating?",
+      "expected": "M-102 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Maintenance Manual",
+        "M-102 Maintenance Manual"
+      ],
+      "latency_ms": 6.1
+    },
+    {
+      "machine_id": "M-102",
+      "question": "What causes coolant circulation?",
+      "expected": "M-102 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Maintenance Manual"
+      ],
+      "latency_ms": 5.11
+    },
+    {
+      "machine_id": "M-102",
+      "question": "What causes blocked coolant filter?",
+      "expected": "M-102 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Maintenance Manual"
+      ],
+      "latency_ms": 5.4
+    },
+    {
+      "machine_id": "M-102",
+      "question": "What causes cooling pump degradation?",
+      "expected": "M-102 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Maintenance Manual"
+      ],
+      "latency_ms": 3.23
+    },
+    {
+      "machine_id": "M-102",
+      "question": "What is the simulated alert temperature threshold?",
+      "expected": "M-102 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Maintenance Manual",
+        "M-102 Maintenance Manual",
+        "M-102 Escalation SOP"
+      ],
+      "latency_ms": 3.65
+    },
+    {
+      "machine_id": "M-102",
+      "question": "Who should I notify to escalate a maintenance ticket?",
+      "expected": "M-102 Escalation SOP",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-102 Escalation SOP",
+        "Site Safety Policy"
+      ],
+      "latency_ms": 8.93
+    },
+    {
+      "machine_id": "M-103",
+      "question": "What causes low air pressure?",
+      "expected": "M-103 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Maintenance Manual",
+        "M-103 Escalation SOP"
+      ],
+      "latency_ms": 7.55
+    },
+    {
+      "machine_id": "M-103",
+      "question": "What causes air leakage?",
+      "expected": "M-103 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Maintenance Manual",
+        "M-103 Escalation SOP"
+      ],
+      "latency_ms": 6.46
+    },
+    {
+      "machine_id": "M-103",
+      "question": "What causes restricted intake filter?",
+      "expected": "M-103 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Maintenance Manual"
+      ],
+      "latency_ms": 4.4
+    },
+    {
+      "machine_id": "M-103",
+      "question": "What causes compressor noise?",
+      "expected": "M-103 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Maintenance Manual",
+        "M-103 Escalation SOP"
+      ],
+      "latency_ms": 1.98
+    },
+    {
+      "machine_id": "M-103",
+      "question": "What is the simulated alert temperature threshold?",
+      "expected": "M-103 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Maintenance Manual",
+        "M-103 Escalation SOP"
+      ],
+      "latency_ms": 9.03
+    },
+    {
+      "machine_id": "M-103",
+      "question": "Who should I notify to escalate a maintenance ticket?",
+      "expected": "M-103 Escalation SOP",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-103 Escalation SOP",
+        "Site Safety Policy",
+        "M-103 Maintenance Manual"
+      ],
+      "latency_ms": 6.88
+    },
+    {
+      "machine_id": "M-104",
+      "question": "What causes conveyor vibration?",
+      "expected": "M-104 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Maintenance Manual",
+        "M-104 Escalation SOP"
+      ],
+      "latency_ms": 2.31
+    },
+    {
+      "machine_id": "M-104",
+      "question": "What causes belt misalignment?",
+      "expected": "M-104 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Maintenance Manual"
+      ],
+      "latency_ms": 7.0
+    },
+    {
+      "machine_id": "M-104",
+      "question": "What causes bearing wear?",
+      "expected": "M-104 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Maintenance Manual"
+      ],
+      "latency_ms": 7.32
+    },
+    {
+      "machine_id": "M-104",
+      "question": "What causes bearing noise?",
+      "expected": "M-104 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Maintenance Manual"
+      ],
+      "latency_ms": 8.77
+    },
+    {
+      "machine_id": "M-104",
+      "question": "What is the simulated alert temperature threshold?",
+      "expected": "M-104 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Maintenance Manual",
+        "M-104 Escalation SOP"
+      ],
+      "latency_ms": 9.27
+    },
+    {
+      "machine_id": "M-104",
+      "question": "Who should I notify to escalate a maintenance ticket?",
+      "expected": "M-104 Escalation SOP",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-104 Escalation SOP",
+        "Site Safety Policy"
+      ],
+      "latency_ms": 7.59
+    },
+    {
+      "machine_id": "M-105",
+      "question": "What causes cooling pump flow?",
+      "expected": "M-105 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Maintenance Manual",
+        "M-105 Escalation SOP"
+      ],
+      "latency_ms": 4.98
+    },
+    {
+      "machine_id": "M-105",
+      "question": "What causes restricted strainer?",
+      "expected": "M-105 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Maintenance Manual"
+      ],
+      "latency_ms": 4.87
+    },
+    {
+      "machine_id": "M-105",
+      "question": "What causes insufficient supply?",
+      "expected": "M-105 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Maintenance Manual"
+      ],
+      "latency_ms": 11.43
+    },
+    {
+      "machine_id": "M-105",
+      "question": "What causes pump pressure?",
+      "expected": "M-105 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Maintenance Manual",
+        "M-105 Escalation SOP"
+      ],
+      "latency_ms": 7.5
+    },
+    {
+      "machine_id": "M-105",
+      "question": "What is the simulated alert temperature threshold?",
+      "expected": "M-105 Maintenance Manual",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Maintenance Manual",
+        "M-105 Escalation SOP"
+      ],
+      "latency_ms": 8.51
+    },
+    {
+      "machine_id": "M-105",
+      "question": "Who should I notify to escalate a maintenance ticket?",
+      "expected": "M-105 Escalation SOP",
+      "rank": 1,
+      "hit": true,
+      "retrieved": [
+        "M-105 Escalation SOP",
+        "Site Safety Policy"
+      ],
+      "latency_ms": 5.9
+    }
+  ]
+}

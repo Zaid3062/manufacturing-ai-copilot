@@ -1,0 +1,46 @@
+name: Deploy backend to staging
+# Set repository variables and an approved staging environment before manually running.
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      REGION: ${{ vars.GCP_REGION }}
+      PROJECT: ${{ vars.GCP_PROJECT }}
+      REPOSITORY: ${{ vars.ARTIFACT_REPOSITORY }}
+      SERVICE: ${{ vars.CLOUD_RUN_SERVICE }}
+      MIGRATION_JOB: ${{ vars.CLOUD_RUN_MIGRATION_JOB }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e "./backend[dev]" && cd backend && python -m pytest -q
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push immutable image
+        run: |
+          set -euo pipefail
+          REGISTRY="$REGION-docker.pkg.dev"
+          IMAGE="$REGISTRY/$PROJECT/$REPOSITORY/copilot-backend:$GITHUB_SHA"
+          gcloud auth configure-docker "$REGISTRY" --quiet
+          docker build -t "$IMAGE" backend
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Run migrations using existing restricted staging job
+        run: |
+          gcloud run jobs update "$MIGRATION_JOB" --image "$IMAGE" --region "$REGION" --project "$PROJECT"
+          gcloud run jobs execute "$MIGRATION_JOB" --wait --region "$REGION" --project "$PROJECT"
+      - name: Deploy to preconfigured service
+        run: |
+          gcloud run services update "$SERVICE" --image "$IMAGE" --region "$REGION" --project "$PROJECT" --port 8000
+      - name: Authenticated readiness smoke test
+        run: |
+          URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format="value(status.url)")
+          curl -fsS --retry 5 -H "Authorization: Bearer $(gcloud auth print-identity-token)" "$URL/ready"

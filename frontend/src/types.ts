@@ -1,0 +1,14 @@
+export type Role = 'engineer' | 'supervisor' | 'admin'
+export type Machine = {code:string;name:string;location:string;status:string;temperature:number;temperature_limit:number;pressure:number;updated_at:string;incidents?:Incident[]}
+export type Incident = {id:string;error_code:string;summary:string;root_cause:string;resolution:string;occurred_at:string}
+export type Source = {chunk_id:string;document_id:string;title:string;section:string;page:number|null;version:string;excerpt:string;score:number}
+export type Tool = {tool:string;status:string;latency_ms:number;detail:string}
+export type Answer = {message_id:string;conversation_id:string;request_id?:string;machine_id:string|null;severity:string;summary:string;possible_causes:string[];recommended_actions:string[];evidence_limitations:string[];sources:Source[];incidents:Incident[];machine:Machine|null;tool_calls:Tool[];provider:string}
+export type Chat = {role:'user';content:string}|{role:'assistant';answer:Answer}
+export type Conversation = {id:string;title:string;machine_id:string|null;created_at:string}
+export type Doc = {id:string;title:string;document_type:string;version:string;machine_id:string;access_role:Role;chunks:number;embedding_mode:string}
+export type Ticket = {id:string;machine_id:string;summary:string;status:string;proposed_by:string;approver:string|null;created_at:string}
+export type Metrics = {requests:number;p50_ms:number;p95_ms:number;http_5xx:number;tool_calls:number;tool_errors:number;feedback_total:number;positive_feedback:number}
+export type Eval = {total:number;hit_rate:number;mrr:number;top_k:number;embedding:string;cases:{machine_id:string;question:string;expected:string;rank:number;hit:boolean;retrieved:string[];latency_ms:number}[]}
+export type Audit = {id:string;request_id:string;tool_name:string;status:string;latency_ms:number;output_summary:string;created_at:string}
+export type Identity = {user_id:string;role:Role;provider:string;embedding:string;database:string;demo_auth:boolean}

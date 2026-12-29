@@ -1,0 +1,1 @@
+The application seeds five synthetic assets, matching manuals, escalation SOPs and incident history in backend/app/database/seed.py. Upload M102_Synthetic_Inspection_Guide.md as Admin to M-102 and ask, "What is inspection reference SIM-COOL-102?" This demonstrates fresh ingestion, retrieval, and citations. All data is fictional.
