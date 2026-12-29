@@ -1,5 +1,7 @@
 # Manufacturing AI Copilot
 
+![CI](https://github.com/Zaid3062/manufacturing-ai-copilot/actions/workflows/ci.yml/badge.svg)
+
 A full-stack, independent portfolio project for the Mercedes-Benz AI Engineer interview. It is **not an official Mercedes-Benz system** and contains entirely synthetic data. It demonstrates an engineer's workflow: machine status → engineering retrieval → historical incidents → structured, cited recommendation → human-reviewed simulated maintenance ticket.
 
 ![Copilot workspace](docs/screenshots/copilot-home.png)
@@ -17,7 +19,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-4. Open **http://localhost:5173**. Backend Swagger is **http://localhost:8000/docs**; liveness is **http://localhost:8000/health** and database readiness is **http://localhost:8000/ready**.
+4. Open **http://localhost:5173**. Backend Swagger is **http://localhost:8001/docs**; liveness is **http://localhost:8001/health** and database readiness is **http://localhost:8001/ready**.
 
 The database runs PostgreSQL 16 + pgvector, the backend runs FastAPI, and Nginx serves the built React frontend. Demo data is seeded automatically at first launch. No AI API key is needed. If a port is already occupied, stop the conflicting process (or change the host port mapping in Compose). Follow startup logs with `docker compose logs -f backend`. Stop using `docker compose down`; this preserves persisted data. **Do not run `down -v` unless you intentionally want to delete all local database data.**
 
